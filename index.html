@@ -147,12 +147,17 @@ function showQuestion() {
 }
 
 function checkAnswer(selected) {
-    if (selected === questions[currentQuestion].answer) {
-        score++;
+    const correctAnswer = questions[currentQuestion].answer;
+
+    if (selected.trim() === correctAnswer.trim()) {
+        score = score + 1;
     }
 
     currentQuestion++;
     showQuestion();
+    }
+    
+
 }
 </script>
 
