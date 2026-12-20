@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Quiz Application</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf2ff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px #cccccc;
+        }
+
+        h1 {
+            color: #2563eb;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #question {
+            font-size: 18px;
+            margin: 20px 0;
+        }
+
+        #result {
+            font-size: 22px;
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Online Quiz</h1>
+    <p>Test Your Knowledge!</p>
+
+    <div id="quiz">
+        <p id="question">Click Start Quiz to begin.</p>
+        <div id="options"></div>
+        <p id="result"></p>
+        <button onclick="startQuiz()">Start Quiz</button>
+    </div>
+</div>
+
+<script>
+const questions = [
+    {
+        question: "Which language is used to create web pages?",
+        options: ["Python", "HTML", "Java", "C"],
+        answer: "HTML"
+    },
+    {
+        question: "What does CPU stand for?",
+        options: [
+            "Central Processing Unit",
+            "Computer Power Unit",
+            "Central Program Utility",
+            "Control Processing User"
+        ],
+        answer: "Central Processing Unit"
+    },
+    {
+        question: "Which is a programming language?",
+        options: ["HTML", "CSS", "JavaScript", "All of these"],
+        answer: "JavaScript"
+    },
+    {
+        question: "What is the brain of a computer?",
+        options: ["Monitor", "CPU", "Keyboard", "Mouse"],
+        answer: "CPU"
+    },
+    {
+        question: "Which device is used to display output?",
+        options: ["Keyboard", "Mouse", "Monitor", "Scanner"],
+        answer: "Monitor"
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function startQuiz() {
+    currentQuestion = 0;
+    score = 0;
+    showQuestion();
+}
+
+function showQuestion() {
+    document.getElementById("result").innerText = "";
+    document.getElementById("options").innerHTML = "";
+
+    if (currentQuestion >= questions.length) {
+        document.getElementById("question").innerText =
+            "Quiz Completed!";
+
+        document.getElementById("result").innerText =
+            "Your Score: " + score + " / " + questions.length;
+
+        document.getElementById("options").innerHTML = "";
+
+        return;
+    }
+
+    let q = questions[currentQuestion];
+
+    document.getElementById("question").innerText =
+        "Q" + (currentQuestion + 1) + ". " + q.question;
+
+    q.options.forEach(function(option) {
+        let button = document.createElement("button");
+
+        button.innerText = option;
+
+        button.onclick = function() {
+            checkAnswer(option);
+        };
+
+        document.getElementById("options").appendChild(button);
+    });
+}
+
+function checkAnswer(selected) {
+    if (selected === questions[currentQuestion].answer) {
+        score++;
+    }
+
+    currentQuestion++;
+    showQuestion();
+}
+</script>
+
+</body>
+</html>
